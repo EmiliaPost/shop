@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эмилия Постовалова — художница | Официальный сайт</title>
+  <meta name="description" content="Художница Эмилия Постовалова — официальный сайт и портфолио. Картины маслом, уральская домовая и маховая роспись, авторская живопись темперой по дереву. Биография и индивидуальные заказы." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://emiliapost.github.io/shop/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Эмилия Постовалова — официальный сайт" />
+  <meta property="og:title" content="Эмилия Постовалова — художница | Официальный сайт" />
+  <meta property="og:description" content="Портфолио художницы Эмилии Постоваловой: уральская роспись, авторская живопись темперой по дереву и натюрморты на холсте." />
+  <meta property="og:url" content="https://emiliapost.github.io/shop/" />
+  <meta property="og:image" content="https://emiliapost.github.io/shop/images/work-2.jpg" />
+
+  <!-- Структурированные данные -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Эмилия Постовалова",
+    "jobTitle": "Художница, мастер авторской и традиционной росписи по дереву",
+    "url": "https://emiliapost.github.io/shop/",
+    "image": "https://emiliapost.github.io/shop/images/work-2.jpg",
+    "sameAs": [
+      "https://vk.com/id29052531"
+    ],
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Ханты-Мансийский автономный округ"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #22201e;
+      --muted: #6c665f;
+      --accent: #8b5a3c;
+      --accent-hover: #70462d;
+      --border: #e8e2d9;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 60px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .hero-text {
+      max-width: 740px;
+      color: #36322e;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+      text-decoration: none;
+    }
+
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 34px);
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      color: #36322e;
+      margin-bottom: 32px;
+    }
+
+    .directions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .directions-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dir-num {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .dir-card h3 {
+      font-size: 21px;
+      line-height: 1.3;
+    }
+
+    .dir-card p {
+      font-size: 15px;
+      color: #3e3a35;
+    }
+
+    .dir-order {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Галерея */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .art-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-img-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+    }
+
+    .art-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #efeae2;
+      transition: transform 0.3s ease;
+    }
+
+    .art-img-btn:hover img {
+      transform: scale(1.02);
+    }
+
+    .art-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .art-cat {
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .art-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .art-specs {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .art-desc {
+      font-size: 14px;
+      color: #3e3a35;
+      line-height: 1.55;
+    }
+
+    .art-price {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Просмотр фото крупно */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.88);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 900px;
+      max-height: 92vh;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #f3efe9;
+      font-size: 15px;
+      margin-top: 12px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Биография */
+    .bio-wrap {
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bio-wrap p {
+      color: #36322e;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* Контакты */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      max-width: 720px;
+    }
+
+    .contact-box p {
+      color: #36322e;
+      margin-bottom: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="brand">Эмилия Постовалова</a>
+    <nav aria-label="Навигация по сайту">
+      <a href="#directions">Направления</a>
+      <a href="#gallery">Портфолио</a>
+      <a href="#biography">О художнике</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Официальный сайт-портфолио художницы</div>
+      <h1>Эмилия Постовалова</h1>
+      <p class="hero-sub">
+        Профессиональный художник, мастер авторской и традиционной росписи по дереву.
+        Станковая живопись, уральская роспись и авторские произведения на заказ.
+      </p>
+      <p class="hero-text">
+        Мой путь в искусстве вырос из академической живописной школы и глубокого погружения в русскую традицию,
+        которое со временем переросло в собственный узнаваемый художественный язык. Сегодня в моей мастерской
+        соединяются станковые натюрморты на холсте, живая уральская маховая роспись и авторская многослойная
+        живопись темперой на деревянных формах, созданных по моим эскизам. Для меня важно, чтобы каждая вещь
+        была настоящим произведением искусства с характером и душой. Сегодня мои работы живут в частных
+        коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными ценностями и
+        подарками со смыслом.
+      </p>
+      <div class="actions">
+        <a href="#gallery" class="btn btn-primary">Смотреть работы</a>
+        <a href="#contacts" class="btn btn-outline">Заказать работу</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Направления -->
+  <section id="directions">
+    <div class="container">
+      <h2 class="section-title">Творческие направления</h2>
+      <p class="section-intro">
+        Здесь создаются изделия ручной работы, наполненные теплом и личным смыслом — для вашего дома или
+        в подарок близким. В мастерской представлены три направления: традиционная уральская маховая роспись,
+        авторская живопись темперой по дереву со сказочными и природными сюжетами, а также натюрморты на холсте,
+        хранящие историю о человеке через любимые вещи. Каждая работа выполняется вручную под ваш запрос и
+        настроение. Изучите разделы сайта, чтобы выбрать близкий вам стиль, напишите мне — и вместе мы воплотим
+        вашу идею в жизнь.
+      </p>
+
+      <div class="directions-grid">
+        <article class="dir-card">
+          <div class="dir-num">Направление 01</div>
+          <h3>Живая традиция: уральская домовая и маховая роспись</h3>
+          <p>
+            Волшебство этой техники состоит в свободном, лёгком мазке с набором сразу двух красок на одну кисть,
+            благодаря чему цветы, травы и птицы обретают природную пластику. В этих ярких и гармоничных узорах
+            живёт особый уют и светлая энергия народного искусства.
+          </p>
+          <p>
+            Я пишу каждую вещь вручную, уделяя внимание и форме, и сочетанию оттенков. Такой предмет станет не
+            просто украшением интерьера, а тёплым подарком со смыслом — вещью с характером, которую хочется
+            беречь и передавать дальше.
+          </p>
+          <p>
+            Открываю запись на индивидуальные заказы изделий с традиционной уральской росписью по дереву. Если вам
+            откликается красота уральских мотивов и хочется заказать изделие в любимой палитре или под особый
+            повод, напишите мне в личные сообщения. Вместе подберём сюжет и создадим работу именно для вас!
+          </p>
+          <a href="#contacts" class="dir-order">Заказать уральскую роспись →</a>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-num">Направление 02</div>
+          <h3>Сказка на дереве: авторская роспись со своей историей</h3>
+          <p>
+            За годы работы у меня сложился свой художественный язык, в котором оживают самые разные сюжеты
+            природы, птицы, уютные пейзажи и сказочные герои.
+          </p>
+          <p>
+            Каждую работу я создаю неспешно, превращая дерево в маленькую картину с душой. Такой предмет —
+            идеальный выбор, когда хочется сделать по-настоящему личный подарок близкому человеку, вложив в него
+            памятный сюжет или настроение.
+          </p>
+          <p>
+            Принимаю индивидуальные заказы на изделия в моём авторском стиле: многослойной живописи темперой по
+            дереву. Если вам хочется впустить такую историю в свой дом или подарить её дорогому человеку, напишите
+            мне в личные сообщения. Обсудим идею и создадим единственную в своём роде вещь!
+          </p>
+          <a href="#contacts" class="dir-order">Заказать авторскую роспись →</a>
+        </article>
+
+        <article class="dir-card">
+          <div class="dir-num">Направление 03</div>
+          <h3>Натюрморт как история о вас: о чём молчат вещи</h3>
+          <p>
+            Для меня каждая постановка — это тихий рассказ о человеке: портрет его души, профессии, увлечений или
+            памятного события, зашифрованный в любимой книге, старых часах или дорогих сердцу мелочах.
+          </p>
+          <p>
+            Я работаю неспешно и вдумчиво, без тиражей. Такая картина становится не просто частью интерьера, а
+            глубоким, личным подарком или семейной ценностью: искренней историей, написанной красками специально
+            для вас.
+          </p>
+          <p>
+            Принимаю индивидуальные заказы на написание натюрмортов. Если у вас есть задумка или история, которую
+            хочется сохранить на холсте, свяжитесь со мной. Вместе мы подберём нужные образы и создадим живую
+            работу!
+          </p>
+          <a href="#contacts" class="dir-order">Заказать натюрморт →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Портфолио и работы -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Портфолио и работы</h2>
+      <p class="section-intro">
+        Картины маслом, уральская роспись и авторские изделия из дерева работы Эмилии Постоваловой.
+      </p>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Работа 1 -->
+        <article class="art-card">
+          <button class="art-img-btn" type="button" onclick="openLightbox('images/work-1.jpg', '«Морозный» набор из 3 шаров')">
+            <img src="images/work-1.jpg" alt="Эмилия Постовалова — «Морозный» набор из 3 расписных деревянных шаров в технике уральской и северной домовой росписи" loading="lazy" />
+          </button>
+          <div class="art-body">
+            <div class="art-cat">Уральская роспись</div>
+            <h3 class="art-title">«Морозный» набор из 3 шаров</h3>
+            <div class="art-specs">Дерево, ручная роспись • 10, 8, 7 см</div>
+            <p class="art-desc">
+              Деревянные расписные шары по мотивам русских северных домовых росписей. Голубой морозный фон, дуэт
+              розовых и фиолетовых оттенков, живое письмо в одно касание.
+            </p>
+            <div class="art-price">5 000 ₽</div>
+          </div>
+        </article>
+
+        <!-- Работа 2 -->
+        <article class="art-card">
+          <button class="art-img-btn" type="button" onclick="openLightbox('images/work-2.jpg', 'Натюрморт с пионами')">
+            <img src="images/work-2.jpg" alt="Эмилия Постовалова — «Натюрморт с пионами», живопись маслом на холсте на картоне 50×60 см" loading="lazy" />
+          </button>
+          <div class="art-body">
+            <div class="art-cat">Натюрмортная живопись</div>
+            <h3 class="art-title">Натюрморт с пионами</h3>
+            <div class="art-specs">Холст на картоне, масло • 50×60 см</div>
+            <p class="art-desc">
+              Станковый натюрморт маслом с пышными розовыми и белыми пионами в стеклянной вазе, стеклянным
+              чайником и уютным чаепитием.
+            </p>
+            <div class="art-price">20 000 ₽</div>
+          </div>
+        </article>
+
+        <!-- Работа 3 -->
+        <article class="art-card">
+          <button class="art-img-btn" type="button" onclick="openLightbox('images/work-3.jpg', 'Натюрморт «Ситцевый август»')">
+            <img src="images/work-3.jpg" alt="Эмилия Постовалова — натюрморт маслом «Ситцевый август», холст на картоне 30×40 см" loading="lazy" />
+          </button>
+          <div class="art-body">
+            <div class="art-cat">Натюрмортная живопись</div>
+            <h3 class="art-title">Натюрморт «Ситцевый август»</h3>
+            <div class="art-specs">Холст на картоне, масло • 30×40 см</div>
+            <p class="art-desc">
+              Летняя тёплая сказка, песня души, радость творчества и детства — образ бытия, о котором мечтают
+              длинными зимними вечерами.
+            </p>
+            <div class="art-price">30 000 ₽</div>
+          </div>
+        </article>
+
+        <!-- Работа 4 -->
+        <article class="art-card">
+          <button class="art-img-btn" type="button" onclick="openLightbox('images/work-4.jpg', 'Натюрморт с ромашками')">
+            <img src="images/work-4.jpg" alt="Эмилия Постовалова — «Натюрморт с ромашками» маслом, этюдное письмо с традиционной уральской росписью, 40×50 см" loading="lazy" />
+          </button>
+          <div class="art-body">
+            <div class="art-cat">Натюрмортная живопись</div>
+            <h3 class="art-title">Натюрморт с ромашками</h3>
+            <div class="art-specs">Холст на картоне, масло • 40×50 см</div>
+            <p class="art-desc">
+              Натюрморт этюдного характера — экспрессивное письмо в один приём, с традиционной уральской росписью,
+              деревянными заготовками и полевыми ромашками.
+            </p>
+            <div class="art-price">15 000 ₽</div>
+          </div>
+        </article>
+
+        <!-- Работа 5 -->
+        <article class="art-card">
+          <button class="art-img-btn" type="button" onclick="openLightbox('images/work-5.jpg', 'Шкатулка-игольница «Первый снег»')">
+            <img src="images/work-5.jpg" alt="Эмилия Постовалова — деревянная шкатулка-игольница «Первый снег» с авторской росписью темперой и акварелью" loading="lazy" />
+          </button>
+          <div class="art-body">
+            <div class="art-cat">Авторская роспись</div>
+            <h3 class="art-title">Шкатулка-игольница «Первый снег»</h3>
+            <div class="art-specs">Дерево, акварель, темпера, акрилатное покрытие • высота 15 см, диаметр 10 см</div>
+            <p class="art-desc">
+              Шкатулка-игольница с авторской свободной росписью (внутренний диаметр 8 см, высота иглы до 10 см).
+              В наличии 3 похожие работы с неповторяющимися деталями.
+            </p>
+            <div class="art-price">5 000 ₽</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Биография -->
+  <section id="biography">
+    <div class="container">
+      <h2 class="section-title">О художнике</h2>
+      <div class="bio-wrap">
+        <p>
+          Меня зовут Эмилия Постовалова. Я профессиональный художник, мастер авторской и традиционной росписи по
+          дереву. Живу и работаю в Ханты-Мансийском автономном округе.
+        </p>
+        <p>
+          Мой путь в искусство начался в большой творческой семье, где всегда звучала музыка, а кисти и краски
+          появились в моих руках с самого детства. Профессиональный фундамент я получила в Екатеринбургском
+          художественном училище имени И. Д. Шадра по специальности «Живопись». Мне посчастливилось учиться на
+          живописно-педагогическом отделении в мастерской народного художника России Игоря Ивановича Симонова.
+          Особой школой мастерства для меня стала работа в екатеринбургской иконописной мастерской в старшие годы
+          учёбы — именно там сформировалось моё трепетное, вдумчивое отношение к цвету, свету, работе с деревом и
+          глубине художественной традиции.
+        </p>
+        <p>
+          Многолетняя педагогическая практика в художественной школе не даёт застыть на месте, она помогает
+          сохранять свежесть взгляда, живой интерес к миру и ту самую искреннюю интонацию сказки, которую зрители
+          так часто отмечают в моих работах.
+        </p>
+        <p>
+          За годы творчества я прошла большой путь в станковой живописи: работала маслом, пастелью, акварелью, где
+          особенно важно поймать прозрачность тона и состояние природы. Со временем этот опыт перерос в мой
+          собственный, узнаваемый почерк в росписи по дереву. В нём соединились два главных направления:
+          исследовательское погружение в эстетику уральских домовых и маховых росписей и авторская многослойная
+          живопись темперой. Деревянные формы для многих изделий я проектирую по собственным эскизам, чтобы силуэт
+          предмета и живопись составляли единое художественное целое.
+        </p>
+        <p>
+          Я состою во Всероссийском обществе акварелистов и Международном союзе педагогов-художников, являюсь
+          участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои
+          картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих
+          владельцев фамильными реликвиями и подарками с глубоким личным смыслом.
+        </p>
+        <p>
+          Буду рада видеть вас в своей мастерской и создать работу, которая станет частью вашей истории.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts">
+    <div class="container">
+      <h2 class="section-title">Контакты и индивидуальные заказы</h2>
+      <div class="contact-box">
+        <p>
+          Если вы хотите заказать изделие с росписью по дереву, авторский натюрморт или уточнить наличие готовых
+          работ — напишите в личные сообщения. Вместе подберём сюжет, форму и палитру.
+        </p>
+        <div class="actions" id="contactActions"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© Эмилия Постовалова — официальный сайт художницы</span>
+    <span>Ханты-Мансийский автономный округ</span>
+  </div>
+</footer>
+
+<!-- Модальное окно увеличения фото -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" type="button" aria-label="Закрыть" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+  const CONTACTS = {
+    vkUrl: "https://vk.com/id29052531",
+    telegramUrl: "",
+    email: ""
+  };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  function renderContacts() {
+    const box = document.getElementById("contactActions");
+    const links = [];
+    if (CONTACTS.vkUrl) {
+      links.push(`<a class="btn btn-primary" href="${esc(CONTACTS.vkUrl)}" target="_blank" rel="noopener">Написать ВКонтакте</a>`);
+    }
+    if (CONTACTS.telegramUrl) {
+      links.push(`<a class="btn btn-outline" href="${esc(CONTACTS.telegramUrl)}" target="_blank" rel="noopener">Написать в Telegram</a>`);
+    }
+    if (CONTACTS.email) {
+      links.push(`<a class="btn btn-outline" href="mailto:${esc(CONTACTS.email)}">${esc(CONTACTS.email)}</a>`);
+    }
+    box.innerHTML = links.join("");
+  }
+
+  function openLightbox(src, caption) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightboxImg").alt = caption;
+    document.getElementById("lightboxCaption").textContent = caption;
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  function closeLightbox(e) {
+    if (!e || e.target.id === "lightbox") {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+  }
+
+  async function appendFromVkJson() {
+    try {
+      const resp = await fetch("products.json?t=" + Date.now());
+      if (!resp.ok) return;
+      const items = await resp.json();
+      if (!Array.isArray(items) || !items.length) return;
+
+      const grid = document.getElementById("galleryGrid");
+      const existing = Array.from(grid.querySelectorAll(".art-title")).map((el) => el.textContent.toLowerCase());
+
+      const extraHtml = items
+        .filter((item) => {
+          const t = (item.title || "").toLowerCase();
+          return t && !existing.some((ex) => ex.includes(t.slice(0, 12)) || t.includes(ex.slice(0, 12)));
+        })
+        .map((item) => {
+          const img = (item.photos && item.photos[0]) ? item.photos[0] : "";
+          const cat = (item.categories && item.categories[0]) ? item.categories[0] : "Мастерская";
+          return `
+            <article class="art-card">
+              ${img ? `<button class="art-img-btn" type="button" onclick="openLightbox('${esc(img)}', '${esc(item.title)}')"><img src="${esc(img)}" alt="Эмилия Постовалова — ${esc(item.title)}" loading="lazy"></button>` : ""}
+              <div class="art-body">
+                <div class="art-cat">${esc(cat)}</div>
+                <h3 class="art-title">${esc(item.title)}</h3>
+                ${item.description ? `<p class="art-desc">${esc(item.description)}</p>` : ""}
+                ${item.price_text && item.price_text !== "Уточняйте" ? `<div class="art-price">${esc(item.price_text)}</div>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+      if (extraHtml) grid.insertAdjacentHTML("beforeend", extraHtml);
+    } catch (e) {}
+  }
+
+  renderContacts();
+  appendFromVkJson();
+</script>
+</body>
+</html>
