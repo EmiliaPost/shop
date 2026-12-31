@@ -52,6 +52,7 @@
     body{background:var(--bg);color:var(--ink);font:500 20px/1.45 var(--serif)}
     .wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
     a{color:inherit;text-decoration:none}
+    .nowrap,.tel{white-space:nowrap;display:inline-block}
     :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
     header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1.05}
@@ -247,7 +248,7 @@
     @media(max-width:640px){.work{float:none;display:block;width:100%;margin:0 0 20px}}
     .contacts{max-width:520px;margin:28px auto 0;text-align:center}
     .phone{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 16px;background:var(--panel);border:1px solid var(--line);border-radius:30px}
-    .phone .tel{font-size:clamp(30px,7vw,40px);font-weight:600;white-space:nowrap}
+    .phone .tel{font-size:clamp(30px,7vw,40px);font-weight:600}
     .phone-note{font-size:16px;color:var(--soft)}
     .contacts ul{list-style:none;padding:0;margin:18px 0 0}
     .contacts li{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -367,7 +368,7 @@
       <p>Мой путь в искусство начался в большой творческой семье, где всегда звучала музыка, а кисти и краски появились в моих руках с самого детства. Профессиональный фундамент я получила в Екатеринбургском художественном училище имени И.&nbsp;Д.&nbsp;Шадра по специальности «Живопись». Мне посчастливилось учиться на живописно-педагогическом отделении в мастерской народного художника России Игоря Ивановича Симонова. Особой школой мастерства для меня стала работа в екатеринбургской иконописной мастерской в старшие годы учёбы, именно там сформировалось моё трепетное, вдумчивое отношение к цвету, свету, работе с деревом и глубине художественной традиции.</p>
       <p>Многолетняя педагогическая практика в художественной школе не даёт застыть на месте, она помогает сохранять свежесть взгляда, живой интерес к миру и ту самую искреннюю интонацию сказки, которую зрители так часто отмечают в моих работах.</p>
       <p>За годы творчества я прошла большой путь в станковой живописи: работала маслом, пастелью, акварелью, где особенно важно поймать прозрачность тона и состояние природы. Со временем этот опыт перерос в мой собственный, узнаваемый почерк в росписи по дереву. В нём соединились два главных направления: исследовательское погружение в эстетику уральских домовых и маховых росписей и авторская многослойная живопись темперой. Деревянные формы для многих изделий я проектирую по собственным эскизам, чтобы силуэт предмета и живопись составляли единое художественное целое.</p>
-      <p>Я состою во Всероссийском обществе акварелистов и Международном созе педагогов-художников, являюсь участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными реликвиями и подарками с глубоким личным смыслом.</p>
+      <p>Я состою во Всероссийском обществе акварелистов и Международном союзе педагогов-художников, являюсь участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными реликвиями и подарками с глубоким личным смыслом.</p>
       <p>Буду рада видеть вас в своей мастерской и создать работу, которая станет частью вашей истории.</p>
       <img class="autograph" src="img/07.png" alt="Эмилия Постовалова" />
       <p><a class="btn fill" href="#masterskaya">Заказать работу</a></p>
@@ -386,7 +387,7 @@
         </div>
         <ul>
           <li>ВКонтакте: <a data-link="vk" data-text></a></li>
-          <li>MAX (сообщения и звонки): <a data-link="max" data-text data-fallback="по номеру +7 908 889-63-34"></a></li>
+          <li>MAX (сообщения и звонки): <a data-link="max" data-text data-prefix="по номеру" data-fallback="+7 908 889-63-34"></a></li>
           <li>Почта: <a data-link="mail" data-text></a></li>
         </ul>
       </div>
@@ -428,7 +429,7 @@
   <ul>
     <li>Телефон: <a class="tel" href="tel:+79088896334">+7 908 889-63-34</a></li>
     <li>ВКонтакте: <a data-link="vk" data-text></a></li>
-    <li>MAX (сообщения и звонки): <a data-link="max" data-text data-fallback="по номеру +7 908 889-63-34"></a></li>
+    <li>MAX (сообщения и звонки): <a data-link="max" data-text data-prefix="по номеру" data-fallback="+7 908 889-63-34"></a></li>
     <li>Почта: <a data-link="mail" data-text></a></li>
   </ul>
 </dialog>
@@ -598,7 +599,6 @@
       const media = el("div", "item-media");
       const track = el("div", "c-track");
 
-      // Для цикличности при >1 фото ставим клоны: [последнее, 1..N, первое]
       const slides = multi ? [imgs[imgs.length - 1], ...imgs, imgs[0]] : imgs;
       slides.forEach((src, i) => {
         const imgEl = el("img");
@@ -732,36 +732,116 @@
     $("m-shop").replaceChildren(own, ...cards);
   }
 
-  // Отдельная страница-карточка товара с ленточной прокруткой
+  // Отдельная страница-карточка товара с цикличной ленточной прокруткой
   let pImgs = [];
   let pIdx = 0;
   let pSuppressClick = false;
+  let pInitialized = true;
+  let pLastWidth = 0;
+  let pTouching = false;
+  let pDragging = false;
+  let pSettleTimer = null;
 
   function setActiveThumb(idx) {
-    pIdx = Math.max(0, Math.min(pImgs.length - 1, idx));
+    pIdx = ((idx % pImgs.length) + pImgs.length) % pImgs.length;
     $("p-thumbs").querySelectorAll(".p-thumb").forEach((t, i) => {
       t.classList.toggle("on", i === pIdx);
     });
   }
 
-  function scrollProductPhoto(idx, smooth = true) {
-    if (!pImgs.length) return;
-    const next = (idx + pImgs.length) % pImgs.length;
-    setActiveThumb(next);
+  function jumpSilentP(slideIndex) {
     const track = $("p-track");
     const w = track.clientWidth;
-    if (w) track.scrollTo({ left: next * w, behavior: smooth ? "smooth" : "instant" });
+    if (!w) return;
+    track.style.scrollSnapType = "none";
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft = slideIndex * w;
+    void track.offsetWidth;
+    track.style.scrollSnapType = "x mandatory";
+    track.style.scrollBehavior = "smooth";
+  }
+
+  function initProductLoop() {
+    if (pImgs.length <= 1) return;
+    const track = $("p-track");
+    const w = track.clientWidth;
+    if (!w) return;
+    if (!pInitialized) {
+      pLastWidth = w;
+      jumpSilentP(1);
+      pInitialized = true;
+    } else if (w !== pLastWidth) {
+      pLastWidth = w;
+      jumpSilentP(pIdx + 1);
+    }
+  }
+
+  function schedulePLoopCheck() {
+    clearTimeout(pSettleTimer);
+    pSettleTimer = setTimeout(() => {
+      if (!pInitialized || pImgs.length <= 1 || pTouching || pDragging) return;
+      const track = $("p-track");
+      const w = track.clientWidth;
+      if (!w) return;
+      const raw = Math.round(track.scrollLeft / w);
+      if (raw <= 0) jumpSilentP(pImgs.length);
+      else if (raw >= pImgs.length + 1) jumpSilentP(1);
+    }, 110);
+  }
+
+  function stepProductPhoto(delta) {
+    if (pImgs.length <= 1) return;
+    const track = $("p-track");
+    const w = track.clientWidth;
+    if (!w) return;
+    let raw = Math.round(track.scrollLeft / w);
+    if (raw <= 0 && delta < 0) {
+      jumpSilentP(pImgs.length);
+      raw = pImgs.length;
+    } else if (raw >= pImgs.length + 1 && delta > 0) {
+      jumpSilentP(1);
+      raw = 1;
+    }
+    const nextRaw = Math.max(0, Math.min(pImgs.length + 1, raw + delta));
+    track.scrollTo({ left: nextRaw * w, behavior: "smooth" });
+  }
+
+  function scrollToProductThumb(idx) {
+    if (pImgs.length <= 1) return;
+    const track = $("p-track");
+    const w = track.clientWidth;
+    if (!w) return;
+    const raw = Math.round(track.scrollLeft / w);
+    if (raw <= 0) jumpSilentP(pImgs.length);
+    else if (raw >= pImgs.length + 1) jumpSilentP(1);
+    setActiveThumb(idx);
+    track.scrollTo({ left: (idx + 1) * w, behavior: "smooth" });
   }
 
   $("p-track").addEventListener("scroll", () => {
+    if (!pInitialized || pImgs.length <= 1) return;
     const track = $("p-track");
     const w = track.clientWidth;
-    if (!w || !pImgs.length) return;
-    const next = Math.max(0, Math.min(pImgs.length - 1, Math.round(track.scrollLeft / w)));
-    if (next !== pIdx) setActiveThumb(next);
+    if (!w) return;
+    const raw = Math.round(track.scrollLeft / w);
+    const real = (raw - 1 + pImgs.length) % pImgs.length;
+    if (real !== pIdx) setActiveThumb(real);
+    schedulePLoopCheck();
   }, { passive: true });
 
-  enableRibbonDrag($("p-track"), () => pImgs.length, (v) => { pSuppressClick = v; });
+  if (window.ResizeObserver) {
+    new ResizeObserver(initProductLoop).observe($("p-track"));
+  }
+
+  enableRibbonDrag(
+    $("p-track"),
+    () => (pImgs.length > 1 ? pImgs.length + 2 : pImgs.length),
+    (v) => { pSuppressClick = v; },
+    (dragging) => {
+      pDragging = dragging;
+      if (!dragging) schedulePLoopCheck();
+    }
+  );
 
   function showProduct(catKey, idx) {
     const cat = SHOP[catKey];
@@ -770,6 +850,9 @@
 
     pImgs = getImgs(it);
     pIdx = 0;
+    const multi = pImgs.length > 1;
+    pInitialized = !multi;
+    pLastWidth = 0;
 
     $("p-back").textContent = `← Назад в раздел «${cat.label}»`;
     $("p-back").onclick = () => { location.hash = "#" + catKey; };
@@ -784,7 +867,8 @@
     $("p-desc").hidden = !it.desc;
 
     const track = $("p-track");
-    track.replaceChildren(...pImgs.map((src) => {
+    const slides = multi ? [pImgs[pImgs.length - 1], ...pImgs, pImgs[0]] : pImgs;
+    track.replaceChildren(...slides.map((src) => {
       const img = el("img");
       img.src = src;
       img.alt = "Эмилия Постовалова — " + it.n;
@@ -792,7 +876,6 @@
     }));
     track.scrollLeft = 0;
 
-    const multi = pImgs.length > 1;
     $("p-prev").hidden = !multi;
     $("p-next").hidden = !multi;
     $("p-thumbs").hidden = !multi;
@@ -805,26 +888,36 @@
       ti.src = src;
       ti.alt = "";
       tb.append(ti);
-      tb.onclick = () => scrollProductPhoto(i, true);
+      tb.onclick = () => scrollToProductThumb(i);
       return tb;
     }));
 
     return true;
   }
 
-  $("p-prev").onclick = (e) => { e.stopPropagation(); scrollProductPhoto(pIdx - 1, true); };
-  $("p-next").onclick = (e) => { e.stopPropagation(); scrollProductPhoto(pIdx + 1, true); };
+  $("p-prev").onclick = (e) => { e.stopPropagation(); stepProductPhoto(-1); };
+  $("p-next").onclick = (e) => { e.stopPropagation(); stepProductPhoto(1); };
 
   let psx = 0;
   $("p-track").addEventListener("touchstart", (e) => {
+    pTouching = true;
+    clearTimeout(pSettleTimer);
     if (e.touches.length === 1) psx = e.touches[0].clientX;
   }, { passive: true });
-  $("p-track").addEventListener("touchend", (e) => {
-    if (Math.abs(e.changedTouches[0].clientX - psx) > 12) {
-      pSuppressClick = true;
-      setTimeout(() => { pSuppressClick = false; }, 250);
+
+  const endPTouch = (e) => {
+    pTouching = false;
+    if (e.changedTouches && e.changedTouches[0]) {
+      if (Math.abs(e.changedTouches[0].clientX - psx) > 12) {
+        pSuppressClick = true;
+        setTimeout(() => { pSuppressClick = false; }, 250);
+      }
     }
-  }, { passive: true });
+    schedulePLoopCheck();
+  };
+
+  $("p-track").addEventListener("touchend", endPTouch, { passive: true });
+  $("p-track").addEventListener("touchcancel", endPTouch, { passive: true });
 
   $("p-track").onclick = () => {
     if (!pSuppressClick && pImgs.length) openZoom(pImgs, pIdx, $("p-name").textContent);
@@ -962,7 +1055,7 @@
     if (e.key === "Escape" && !$("zoom-modal").hidden) closeZoom();
   });
 
-  // Привязка ссылок контактов и запасного текста для MAX
+  // Привязка ссылок контактов и неразрывного запасного номера для MAX
   document.querySelectorAll("[data-link]").forEach((a) => {
     const k = a.dataset.link;
     const u = LINKS[k];
@@ -974,7 +1067,9 @@
       }
       if ("text" in a.dataset) a.textContent = u;
     } else if (a.dataset.fallback) {
-      a.replaceWith(document.createTextNode(a.dataset.fallback));
+      const span = el("span", "nowrap", a.dataset.fallback);
+      const parts = a.dataset.prefix ? [document.createTextNode(a.dataset.prefix + " "), span] : [span];
+      a.replaceWith(...parts);
     } else {
       const li = a.closest("li");
       if (li) li.hidden = true;
@@ -1020,6 +1115,8 @@
       document.querySelectorAll("main").forEach((elM) => {
         elM.hidden = elM.id !== "product-page";
       });
+      initProductLoop();
+      requestAnimationFrame(initProductLoop);
       scrollTo({ top: 0, behavior: "instant" });
       return;
     }
