@@ -8,6 +8,11 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://emiliapost.github.io/shop/" />
 
+  <!-- Иконка сайта для браузеров, закладок и поисковиков -->
+  <link rel="icon" type="image/png" href="img/logo.png" />
+  <link rel="shortcut icon" type="image/png" href="img/logo.png" />
+  <link rel="apple-touch-icon" href="img/logo.png" />
+
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
@@ -95,7 +100,7 @@
     dialog li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
     .close{float:right;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--soft)}
     .todo{color:var(--soft);font-style:italic}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph{transition:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph{transition:none}.c-track{scroll-behavior:auto}}
 
     /* макет */
     .wrap{max-width:900px}
@@ -168,9 +173,7 @@
     .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 16px;margin-top:28px}
     .item{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;min-width:0;cursor:pointer}
     .item.own{cursor:default}
-    .item-media{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel);touch-action:pan-y}
-    .item-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
-    .item:hover .item-media img{transform:scale(1.02)}
+    .item-media{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel)}
     .face{width:100%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;text-align:center;padding:14px;box-sizing:border-box;background:var(--panel) url("img/02.png") no-repeat 92% 90%/auto 45%;border:1px solid var(--line);cursor:pointer}
     .face strong{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.1;background:rgba(246,237,226,.88);padding:10px 14px;border-radius:12px}
     .face[style]{background-size:cover;background-position:center}
@@ -178,30 +181,29 @@
     .price{font-weight:600;margin:0}
     .own .btn{text-align:center;padding-inline:8px}
 
-    /* Мини-слайдер прямо в карточках ярмарки */
-    .c-arr{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(59,42,29,.22);background:rgba(246,237,226,.86);color:var(--ink);font:600 18px/1 var(--serif);display:grid;place-items:center;cursor:pointer;z-index:2;padding:0;transition:background .2s}
-    .c-arr:hover{background:#fff8ee}
-    .c-prev{left:8px}
-    .c-next{right:8px}
+    /* Ленточная карусель фото (без стрелок в ярмарке) */
+    .c-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;user-select:none}
+    .c-track::-webkit-scrollbar{display:none}
+    .c-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none}
     .c-count{position:absolute;right:8px;bottom:8px;background:rgba(40,26,14,.68);color:#fff8ee;font-size:13px;line-height:1;padding:4px 9px;border-radius:999px;pointer-events:none}
     .c-dots{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none}
-    .c-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,248,238,.55)}
+    .c-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,248,238,.55);transition:transform .2s,background .2s}
     .c-dot.on{background:#fff8ee;transform:scale(1.25)}
 
     @media(max-width:640px){
       .face{padding:6px}.face strong{font-size:18px;padding:8px 6px}
       .shop{grid-template-columns:1fr 1fr;gap:18px 10px}.own .btn{font-size:17px}
-      .c-arr{width:28px;height:28px;font-size:16px}
-      .c-prev{left:5px}.c-next{right:5px}
     }
 
     /* Отдельная страница-карточка товара */
     .back-btn{display:inline-flex;align-items:center;gap:8px;font:500 18px var(--serif);color:var(--soft);background:none;border:0;padding:0 0 18px;cursor:pointer}
     .back-btn:hover{color:var(--rose)}
     .p-layout{display:grid;grid-template-columns:1.05fr 0.95fr;gap:34px;align-items:start}
-    .p-stage{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);aspect-ratio:4/3;cursor:zoom-in;touch-action:pan-y}
-    .p-stage img{width:100%;height:100%;object-fit:cover;display:block}
-    .p-zoom-hint{position:absolute;left:12px;bottom:12px;background:rgba(40,26,14,.72);color:#fff8ee;font-size:14px;padding:5px 12px;border-radius:999px;pointer-events:none}
+    .p-stage{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);aspect-ratio:4/3;cursor:zoom-in}
+    .p-arr{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid rgba(59,42,29,.22);background:rgba(246,237,226,.86);color:var(--ink);font:600 19px/1 var(--serif);display:grid;place-items:center;cursor:pointer;z-index:2;padding:0}
+    .p-arr:hover{background:#fff8ee}
+    .p-prev{left:10px}
+    .p-next{right:10px}
     .p-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
     .p-thumb{width:68px;height:68px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;opacity:.75;transition:opacity .2s,border-color .2s}
     .p-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -214,6 +216,7 @@
     @media(max-width:740px){
       .p-layout{grid-template-columns:1fr;gap:22px}
       .p-thumb{width:58px;height:58px}
+      .p-arr{display:none}
     }
 
     /* Полноэкранный зум-просмотр */
@@ -328,10 +331,9 @@
       <div class="p-layout">
         <div>
           <div class="p-stage" id="p-stage">
-            <img id="p-main-img" alt="" />
-            <button class="c-arr c-prev" id="p-prev" type="button" aria-label="Предыдущее фото" hidden>‹</button>
-            <button class="c-arr c-next" id="p-next" type="button" aria-label="Следующее фото" hidden>›</button>
-            <span class="p-zoom-hint">Нажмите на фото, чтобы приблизить</span>
+            <div class="c-track" id="p-track"></div>
+            <button class="p-arr p-prev" id="p-prev" type="button" aria-label="Предыдущее фото" hidden>‹</button>
+            <button class="p-arr p-next" id="p-next" type="button" aria-label="Следующее фото" hidden>›</button>
           </div>
           <div class="p-thumbs" id="p-thumbs"></div>
         </div>
@@ -519,9 +521,47 @@
   const fmtPrice = (p) => (typeof p === "number" ? p.toLocaleString("ru-RU") + " ₽" : (p || ""));
   const getImgs = (it) => (Array.isArray(it.imgs) && it.imgs.length ? it.imgs : (it.img ? [it.img] : []));
 
+  // Позволяет листать ленту как пальцем (свайп), так и мышкой на ПК, не мешая обычному клику
+  function enableRibbonDrag(track, getCount, onDragFlag) {
+    let down = false, startX = 0, startScroll = 0, moved = false;
+
+    track.addEventListener("mousedown", (e) => {
+      if (getCount() <= 1 || e.button !== 0) return;
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+      track.style.scrollSnapType = "none";
+      track.style.scrollBehavior = "auto";
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!down) return;
+      down = false;
+      track.style.scrollSnapType = "x mandatory";
+      track.style.scrollBehavior = "smooth";
+      if (moved) {
+        onDragFlag(true);
+        const w = track.clientWidth;
+        if (w) {
+          const target = Math.round(track.scrollLeft / w);
+          track.scrollTo({ left: target * w, behavior: "smooth" });
+        }
+        setTimeout(() => onDragFlag(false), 200);
+      }
+    });
+  }
+
   let currentTab = "natyurmort";
 
-  // Рендер раздела "Мастерская" со встроенным листанием фото в карточках
+  // Рендер раздела "Мастерская" с ленточной прокруткой без стрелок
   function shop(k) {
     currentTab = k;
     const d = SHOP[k];
@@ -539,28 +579,26 @@
     const cards = d.items.map((it, idx) => {
       const imgs = getImgs(it);
       let cur = 0;
-      let justSwiped = false;
+      let suppressClick = false;
 
       const card = el("article", "item");
       card.tabIndex = 0;
       card.setAttribute("role", "link");
 
       const media = el("div", "item-media");
-      const imgEl = el("img");
-      imgEl.src = imgs[0] || "";
-      imgEl.alt = "Эмилия Постовалова — " + it.n;
-      imgEl.loading = "lazy";
-      media.append(imgEl);
+      const track = el("div", "c-track");
+
+      imgs.forEach((src, i) => {
+        const imgEl = el("img");
+        imgEl.src = src;
+        imgEl.alt = "Эмилия Постовалова — " + it.n;
+        if (i > 0) imgEl.loading = "lazy";
+        track.append(imgEl);
+      });
+
+      media.append(track);
 
       if (imgs.length > 1) {
-        const prev = el("button", "c-arr c-prev", "‹");
-        prev.type = "button";
-        prev.setAttribute("aria-label", "Предыдущее фото");
-
-        const next = el("button", "c-arr c-next", "›");
-        next.type = "button";
-        next.setAttribute("aria-label", "Следующее фото");
-
         const count = el("span", "c-count", `1 / ${imgs.length}`);
         const dots = el("div", "c-dots");
         const dotEls = imgs.map((_, i) => {
@@ -569,37 +607,32 @@
           return dt;
         });
 
-        const showIdx = (nextIdx) => {
-          cur = (nextIdx + imgs.length) % imgs.length;
-          imgEl.src = imgs[cur];
-          count.textContent = `${cur + 1} / ${imgs.length}`;
-          dotEls.forEach((dt, i) => dt.classList.toggle("on", i === cur));
-        };
-
-        prev.onclick = (e) => { e.stopPropagation(); showIdx(cur - 1); };
-        next.onclick = (e) => { e.stopPropagation(); showIdx(cur + 1); };
-
-        // Свайп пальцем прямо на карточке
-        let sx = 0, sy = 0;
-        media.addEventListener("touchstart", (e) => {
-          if (e.touches.length === 1) {
-            sx = e.touches[0].clientX;
-            sy = e.touches[0].clientY;
+        track.addEventListener("scroll", () => {
+          const w = track.clientWidth;
+          if (!w) return;
+          const next = Math.max(0, Math.min(imgs.length - 1, Math.round(track.scrollLeft / w)));
+          if (next !== cur) {
+            cur = next;
+            count.textContent = `${cur + 1} / ${imgs.length}`;
+            dotEls.forEach((dt, i) => dt.classList.toggle("on", i === cur));
           }
         }, { passive: true });
 
-        media.addEventListener("touchend", (e) => {
-          const t = e.changedTouches[0];
-          const dx = t.clientX - sx;
-          const dy = t.clientY - sy;
-          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
-            justSwiped = true;
-            showIdx(dx < 0 ? cur + 1 : cur - 1);
-            setTimeout(() => { justSwiped = false; }, 250);
+        // Защита от случайного открытия после свайпа на телефоне
+        let sx = 0;
+        track.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 1) sx = e.touches[0].clientX;
+        }, { passive: true });
+        track.addEventListener("touchend", (e) => {
+          const dx = Math.abs(e.changedTouches[0].clientX - sx);
+          if (dx > 12) {
+            suppressClick = true;
+            setTimeout(() => { suppressClick = false; }, 250);
           }
         }, { passive: true });
 
-        media.append(prev, next, dots, count);
+        enableRibbonDrag(track, () => imgs.length, (v) => { suppressClick = v; });
+        media.append(dots, count);
       }
 
       card.append(media, el("span", "name", it.n));
@@ -607,7 +640,7 @@
       if (pr && pr !== "Уточняйте") card.append(el("span", "price", pr));
 
       const openPage = () => {
-        if (justSwiped) return;
+        if (suppressClick) return;
         location.hash = `#tovar-${k}-${idx}`;
       };
       card.onclick = openPage;
@@ -624,30 +657,42 @@
     $("m-shop").replaceChildren(own, ...cards);
   }
 
-  // Отдельная страница-карточка товара
+  // Отдельная страница-карточка товара с ленточной прокруткой
   let pImgs = [];
   let pIdx = 0;
-  let pCat = "natyurmort";
+  let pSuppressClick = false;
 
-  function renderProductPhoto(idx) {
-    if (!pImgs.length) {
-      $("p-main-img").hidden = true;
-      return;
-    }
-    pIdx = (idx + pImgs.length) % pImgs.length;
-    $("p-main-img").hidden = false;
-    $("p-main-img").src = pImgs[pIdx];
+  function setActiveThumb(idx) {
+    pIdx = Math.max(0, Math.min(pImgs.length - 1, idx));
     $("p-thumbs").querySelectorAll(".p-thumb").forEach((t, i) => {
       t.classList.toggle("on", i === pIdx);
     });
   }
+
+  function scrollProductPhoto(idx, smooth = true) {
+    if (!pImgs.length) return;
+    const next = (idx + pImgs.length) % pImgs.length;
+    setActiveThumb(next);
+    const track = $("p-track");
+    const w = track.clientWidth;
+    if (w) track.scrollTo({ left: next * w, behavior: smooth ? "smooth" : "instant" });
+  }
+
+  $("p-track").addEventListener("scroll", () => {
+    const track = $("p-track");
+    const w = track.clientWidth;
+    if (!w || !pImgs.length) return;
+    const next = Math.max(0, Math.min(pImgs.length - 1, Math.round(track.scrollLeft / w)));
+    if (next !== pIdx) setActiveThumb(next);
+  }, { passive: true });
+
+  enableRibbonDrag($("p-track"), () => pImgs.length, (v) => { pSuppressClick = v; });
 
   function showProduct(catKey, idx) {
     const cat = SHOP[catKey];
     const it = cat && cat.items[idx];
     if (!it) return false;
 
-    pCat = catKey;
     pImgs = getImgs(it);
     pIdx = 0;
 
@@ -655,7 +700,6 @@
     $("p-back").onclick = () => { location.hash = "#" + catKey; };
     $("p-cat").textContent = cat.label;
     $("p-name").textContent = it.n;
-    $("p-main-img").alt = "Эмилия Постовалова — " + it.n;
 
     const pr = fmtPrice(it.p);
     $("p-price").textContent = pr && pr !== "Уточняйте" ? pr : "";
@@ -663,6 +707,15 @@
 
     $("p-desc").textContent = it.desc || "";
     $("p-desc").hidden = !it.desc;
+
+    const track = $("p-track");
+    track.replaceChildren(...pImgs.map((src) => {
+      const img = el("img");
+      img.src = src;
+      img.alt = "Эмилия Постовалова — " + it.n;
+      return img;
+    }));
+    track.scrollLeft = 0;
 
     const multi = pImgs.length > 1;
     $("p-prev").hidden = !multi;
@@ -677,39 +730,29 @@
       ti.src = src;
       ti.alt = "";
       tb.append(ti);
-      tb.onclick = () => renderProductPhoto(i);
+      tb.onclick = () => scrollProductPhoto(i, true);
       return tb;
     }));
 
-    renderProductPhoto(0);
     return true;
   }
 
-  $("p-prev").onclick = (e) => { e.stopPropagation(); renderProductPhoto(pIdx - 1); };
-  $("p-next").onclick = (e) => { e.stopPropagation(); renderProductPhoto(pIdx + 1); };
+  $("p-prev").onclick = (e) => { e.stopPropagation(); scrollProductPhoto(pIdx - 1, true); };
+  $("p-next").onclick = (e) => { e.stopPropagation(); scrollProductPhoto(pIdx + 1, true); };
 
-  // Свайп на странице товара
-  let psx = 0, psy = 0, pJustSwiped = false;
-  $("p-stage").addEventListener("touchstart", (e) => {
-    if (e.touches.length === 1) {
-      psx = e.touches[0].clientX;
-      psy = e.touches[0].clientY;
-    }
+  let psx = 0;
+  $("p-track").addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) psx = e.touches[0].clientX;
   }, { passive: true });
-  $("p-stage").addEventListener("touchend", (e) => {
-    if (pImgs.length <= 1) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - psx;
-    const dy = t.clientY - psy;
-    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
-      pJustSwiped = true;
-      renderProductPhoto(dx < 0 ? pIdx + 1 : pIdx - 1);
-      setTimeout(() => { pJustSwiped = false; }, 250);
+  $("p-track").addEventListener("touchend", (e) => {
+    if (Math.abs(e.changedTouches[0].clientX - psx) > 12) {
+      pSuppressClick = true;
+      setTimeout(() => { pSuppressClick = false; }, 250);
     }
   }, { passive: true });
 
-  $("p-stage").onclick = () => {
-    if (!pJustSwiped && pImgs.length) openZoom(pImgs, pIdx, $("p-name").textContent);
+  $("p-track").onclick = () => {
+    if (!pSuppressClick && pImgs.length) openZoom(pImgs, pIdx, $("p-name").textContent);
   };
 
   // Полноэкранный зум-просмотр (пальцы + мышь + кнопки)
@@ -772,13 +815,11 @@
   $("z-prev").onclick = (e) => { e.stopPropagation(); showZoomPhoto(zIdx - 1); };
   $("z-next").onclick = (e) => { e.stopPropagation(); showZoomPhoto(zIdx + 1); };
 
-  // Колёсико мыши
   $("z-stage").addEventListener("wheel", (e) => {
     e.preventDefault();
     setZoom(zScale + (e.deltaY < 0 ? 0.35 : -0.35));
   }, { passive: false });
 
-  // Перетаскивание мышью + клик по фону/картинке
   $("z-stage").addEventListener("mousedown", (e) => {
     if (e.target.closest(".zoom-nav")) return;
     zDragging = true;
@@ -810,7 +851,6 @@
     }
   });
 
-  // Сенсор: pinch двумя пальцами + перемещение + двойной тап
   const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 
   $("z-stage").addEventListener("touchstart", (e) => {
