@@ -41,7 +41,6 @@
 
   <style>
     body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-    /* макет: шапка, герой 2 колонки, обо мне, три карточки, заказ, подвал */
     :root{--bg:#f6ede2;--panel:#efe3d4;--ink:#3b2a1d;--soft:#6d5a48;--line:#d9c8b4;--olive:#554833;--rose:#a8434b;
     --serif:"Cormorant Garamond","EB Garamond",Georgia,serif;--script:"Marck Script",cursive;color-scheme:light}
     html{scroll-behavior:smooth}
@@ -98,7 +97,7 @@
     .todo{color:var(--soft);font-style:italic}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph{transition:none}}
 
-    /* макет: шапка-карточка, герой с картиной в край, обо мне, мозаика 1+2, бумага */
+    /* макет */
     .wrap{max-width:900px}
     body{background-color:var(--bg);background-image:radial-gradient(ellipse 60% 18% at 0% 30%,rgba(196,128,96,.10),transparent),radial-gradient(ellipse 60% 16% at 100% 62%,rgba(196,150,96,.11),transparent),radial-gradient(ellipse 70% 14% at 20% 92%,rgba(184,122,100,.09),transparent),url("img/01.jpg");overflow-x:hidden}
     header{display:grid;grid-template-columns:1fr auto;gap:12px 16px;margin-top:10px;padding:18px 26px 12px;border:1px solid var(--line);border-radius:38px;background:rgba(249,240,229,.85);box-shadow:0 8px 24px rgba(90,60,35,.08);position:relative;z-index:2}
@@ -167,20 +166,73 @@
     #m-intro p{max-width:64ch;margin:0 0 14px}
     .tabs{justify-content:center}
     .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 16px;margin-top:28px}
-    .item{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;min-width:0}
-    button.item{cursor:pointer}
-    .item img,.face{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
-    .item .name{line-height:1.2}
-    .price{font-weight:600;margin:0}
-    .face{display:grid;place-items:center;text-align:center;padding:14px;box-sizing:border-box;background:var(--panel) url("img/02.png") no-repeat 92% 90%/auto 45%;border:1px solid var(--line);cursor:pointer}
+    .item{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;min-width:0;cursor:pointer}
+    .item.own{cursor:default}
+    .item-media{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--panel);touch-action:pan-y}
+    .item-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+    .item:hover .item-media img{transform:scale(1.02)}
+    .face{width:100%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;text-align:center;padding:14px;box-sizing:border-box;background:var(--panel) url("img/02.png") no-repeat 92% 90%/auto 45%;border:1px solid var(--line);cursor:pointer}
     .face strong{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.1;background:rgba(246,237,226,.88);padding:10px 14px;border-radius:12px}
     .face[style]{background-size:cover;background-position:center}
+    .item .name{line-height:1.2}
+    .price{font-weight:600;margin:0}
     .own .btn{text-align:center;padding-inline:8px}
-    #i-img{display:block;width:100%;max-height:46vh;object-fit:cover;border-radius:12px;margin-bottom:14px}
-    #i-desc{margin:10px 0 18px;font-size:18px;line-height:1.45;white-space:pre-line;color:var(--ink)}
-    @media(max-width:640px){.face{padding:6px}.face strong{font-size:18px;padding:8px 6px}
-    .shop{grid-template-columns:1fr 1fr;gap:18px 10px}.own .btn{font-size:17px}}
-    html:has(dialog[open]){overflow:hidden}
+
+    /* Мини-слайдер прямо в карточках ярмарки */
+    .c-arr{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(59,42,29,.22);background:rgba(246,237,226,.86);color:var(--ink);font:600 18px/1 var(--serif);display:grid;place-items:center;cursor:pointer;z-index:2;padding:0;transition:background .2s}
+    .c-arr:hover{background:#fff8ee}
+    .c-prev{left:8px}
+    .c-next{right:8px}
+    .c-count{position:absolute;right:8px;bottom:8px;background:rgba(40,26,14,.68);color:#fff8ee;font-size:13px;line-height:1;padding:4px 9px;border-radius:999px;pointer-events:none}
+    .c-dots{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:5px;pointer-events:none}
+    .c-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,248,238,.55)}
+    .c-dot.on{background:#fff8ee;transform:scale(1.25)}
+
+    @media(max-width:640px){
+      .face{padding:6px}.face strong{font-size:18px;padding:8px 6px}
+      .shop{grid-template-columns:1fr 1fr;gap:18px 10px}.own .btn{font-size:17px}
+      .c-arr{width:28px;height:28px;font-size:16px}
+      .c-prev{left:5px}.c-next{right:5px}
+    }
+
+    /* Отдельная страница-карточка товара */
+    .back-btn{display:inline-flex;align-items:center;gap:8px;font:500 18px var(--serif);color:var(--soft);background:none;border:0;padding:0 0 18px;cursor:pointer}
+    .back-btn:hover{color:var(--rose)}
+    .p-layout{display:grid;grid-template-columns:1.05fr 0.95fr;gap:34px;align-items:start}
+    .p-stage{position:relative;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);aspect-ratio:4/3;cursor:zoom-in;touch-action:pan-y}
+    .p-stage img{width:100%;height:100%;object-fit:cover;display:block}
+    .p-zoom-hint{position:absolute;left:12px;bottom:12px;background:rgba(40,26,14,.72);color:#fff8ee;font-size:14px;padding:5px 12px;border-radius:999px;pointer-events:none}
+    .p-thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .p-thumb{width:68px;height:68px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--panel);cursor:pointer;opacity:.75;transition:opacity .2s,border-color .2s}
+    .p-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .p-thumb.on{border-color:var(--olive);opacity:1}
+    .p-cat{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+    .p-info h2{font-size:clamp(30px,4.2vw,42px);line-height:1.1;margin-bottom:12px}
+    .p-price{font-size:26px;font-weight:600;margin:0 0 16px}
+    .p-desc{font-size:19px;line-height:1.5;white-space:pre-line;margin:0 0 24px;color:var(--ink)}
+    .p-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    @media(max-width:740px){
+      .p-layout{grid-template-columns:1fr;gap:22px}
+      .p-thumb{width:58px;height:58px}
+    }
+
+    /* Полноэкранный зум-просмотр */
+    .zoom-modal{position:fixed;inset:0;z-index:100;background:rgba(24,17,11,.94);display:flex;flex-direction:column;color:#fff8ee}
+    .zoom-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(0,0,0,.35);z-index:2}
+    .zoom-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .z-btn{border:1px solid rgba(255,248,238,.35);background:rgba(255,248,238,.1);color:#fff8ee;font:500 17px var(--serif);border-radius:999px;padding:5px 14px;cursor:pointer;min-width:38px}
+    .z-btn:hover{background:rgba(255,248,238,.22)}
+    .z-level{font-size:16px;min-width:52px;text-align:center}
+    .zoom-stage{position:relative;flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none}
+    .zoom-stage img{max-width:94vw;max-height:80vh;object-fit:contain;transform-origin:center center;will-change:transform;cursor:zoom-in}
+    .zoom-stage.zoomed img{cursor:grab}
+    .zoom-stage.dragging img{cursor:grabbing}
+    .zoom-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,248,238,.35);background:rgba(24,17,11,.65);color:#fff8ee;font:600 22px/1 var(--serif);display:grid;place-items:center;cursor:pointer;z-index:2}
+    .zoom-prev{left:12px}
+    .zoom-next{right:12px}
+    .zoom-tip{text-align:center;font-size:14px;color:rgba(255,248,238,.7);padding:8px 16px 12px}
+
+    html:has(dialog[open]),html:has(.zoom-modal:not([hidden])){overflow:hidden}
     dialog{overscroll-behavior:contain;max-height:88dvh}
     #own{font-size:18px}
     #own h2{font-size:28px;padding-right:36px;outline:none}
@@ -269,6 +321,34 @@
     </section>
   </main>
 
+  <!-- Отдельная страница-карточка товара -->
+  <main id="product-page" class="sub" hidden>
+    <section>
+      <button class="back-btn" id="p-back" type="button">← Назад в мастерскую</button>
+      <div class="p-layout">
+        <div>
+          <div class="p-stage" id="p-stage">
+            <img id="p-main-img" alt="" />
+            <button class="c-arr c-prev" id="p-prev" type="button" aria-label="Предыдущее фото" hidden>‹</button>
+            <button class="c-arr c-next" id="p-next" type="button" aria-label="Следующее фото" hidden>›</button>
+            <span class="p-zoom-hint">Нажмите на фото, чтобы приблизить</span>
+          </div>
+          <div class="p-thumbs" id="p-thumbs"></div>
+        </div>
+        <div class="p-info">
+          <div class="p-cat" id="p-cat"></div>
+          <h2 id="p-name"></h2>
+          <p class="p-price" id="p-price"></p>
+          <div class="p-desc" id="p-desc"></div>
+          <div class="p-actions">
+            <button class="btn fill" data-open="contacts">Заказать работу</button>
+            <button class="btn" data-open="own">Похожую на заказ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <main id="klassy-page" class="sub" hidden>
     <section>
       <h2>Мастер-классы</h2>
@@ -284,7 +364,7 @@
       <p>Мой путь в искусство начался в большой творческой семье, где всегда звучала музыка, а кисти и краски появились в моих руках с самого детства. Профессиональный фундамент я получила в Екатеринбургском художественном училище имени И.&nbsp;Д.&nbsp;Шадра по специальности «Живопись». Мне посчастливилось учиться на живописно-педагогическом отделении в мастерской народного художника России Игоря Ивановича Симонова. Особой школой мастерства для меня стала работа в екатеринбургской иконописной мастерской в старшие годы учёбы, именно там сформировалось моё трепетное, вдумчивое отношение к цвету, свету, работе с деревом и глубине художественной традиции.</p>
       <p>Многолетняя педагогическая практика в художественной школе не даёт застыть на месте, она помогает сохранять свежесть взгляда, живой интерес к миру и ту самую искреннюю интонацию сказки, которую зрители так часто отмечают в моих работах.</p>
       <p>За годы творчества я прошла большой путь в станковой живописи: работала маслом, пастелью, акварелью, где особенно важно поймать прозрачность тона и состояние природы. Со временем этот опыт перерос в мой собственный, узнаваемый почерк в росписи по дереву. В нём соединились два главных направления: исследовательское погружение в эстетику уральских домовых и маховых росписей и авторская многослойная живопись темперой. Деревянные формы для многих изделий я проектирую по собственным эскизам, чтобы силуэт предмета и живопись составляли единое художественное целое.</p>
-      <p>Я состою во Всероссийском обществе акварелистов и Международном созе педагогов-художников, являюсь участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными реликвиями и подарками с глубоким личным смыслом.</p>
+      <p>Я состою во Всероссийском обществе акварелистов и Международном союзе педагогов-художников, являюсь участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными реликвиями и подарками с глубоким личным смыслом.</p>
       <p>Буду рада видеть вас в своей мастерской и создать работу, которая станет частью вашей истории.</p>
       <img class="autograph" src="img/07.png" alt="Эмилия Постовалова" />
       <p><a class="btn fill" href="#masterskaya">Заказать работу</a></p>
@@ -319,6 +399,25 @@
   </footer>
 </div>
 
+<!-- Полноэкранный зум-просмотр фотографий -->
+<div class="zoom-modal" id="zoom-modal" hidden>
+  <div class="zoom-bar">
+    <div class="zoom-controls">
+      <button class="z-btn" id="z-out" type="button" aria-label="Уменьшить">−</button>
+      <span class="z-level" id="z-level">100%</span>
+      <button class="z-btn" id="z-in" type="button" aria-label="Приблизить">+</button>
+      <button class="z-btn" id="z-reset" type="button">1:1</button>
+    </div>
+    <button class="z-btn" id="z-close" type="button" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="zoom-stage" id="z-stage">
+    <button class="zoom-nav zoom-prev" id="z-prev" type="button" aria-label="Предыдущее фото" hidden>‹</button>
+    <img id="z-img" alt="" />
+    <button class="zoom-nav zoom-next" id="z-next" type="button" aria-label="Следующее фото" hidden>›</button>
+  </div>
+  <div class="zoom-tip">Приближайте кнопками + / −, двойным нажатием или двумя пальцами · перетаскивайте, чтобы рассмотреть детали</div>
+</div>
+
 <dialog id="contacts">
   <button class="close" aria-label="Закрыть">×</button>
   <h2>Связаться</h2>
@@ -328,15 +427,6 @@
     <li>Max: <a data-link="max" data-text></a></li>
     <li>Почта: <a data-link="mail" data-text></a></li>
   </ul>
-</dialog>
-
-<dialog id="item">
-  <button class="close" aria-label="Закрыть">×</button>
-  <img id="i-img" alt="" />
-  <h2 id="i-name"></h2>
-  <p class="price" id="i-price"></p>
-  <p id="i-desc"></p>
-  <button class="btn fill" data-open="contacts">Заказать</button>
 </dialog>
 
 <dialog id="own">
@@ -351,6 +441,7 @@
 <script>
   const SHOP = {
     natyurmort: {
+      label: "Натюрмортная живопись",
       title: "Натюрморт как история о вас: о чем молчат вещи",
       intro: [
         "Для меня каждая постановка — это тихий рассказ о человеке: портрет его души, профессии, увлечений или памятного события, зашифрованный в любимой книге, старых часах или дорогих сердцу мелочах.",
@@ -361,24 +452,25 @@
         {
           n: "Натюрморт с пионами",
           p: 20000,
-          img: "images/work-2.jpg",
+          imgs: ["images/work-2.jpg"],
           desc: "Натюрморт маслом, холст на картоне 50×60 см."
         },
         {
           n: "Натюрморт «Ситцевый август»",
           p: 30000,
-          img: "images/work-3.jpg",
+          imgs: ["images/work-3.jpg"],
           desc: "Натюрморт маслом «Ситцевый август», 30×40 см, холст на картоне. Натюрморт — летняя тёплая сказка, песня души, радость творчества, детства... В ней образ бытия, о котором мечтают длинными зимними вечерами."
         },
         {
           n: "Натюрморт с ромашками",
           p: 15000,
-          img: "images/work-4.jpg",
+          imgs: ["images/work-4.jpg"],
           desc: "«Натюрморт с ромашками» 40×50 см, холст на картоне, масло. Натюрморт этюдного характера — экспрессивное письмо в один приём, с традиционной уральской росписью, деревянными заготовками, полевыми ромашками. Летняя история."
         }
       ]
     },
     uralskaya: {
+      label: "Уральская роспись",
       title: "Живая традиция: уральская домовая и маховая роспись",
       intro: [
         "Волшебство этой техники состоит в свободном, легком мазке с набором сразу двух красок на одну кисть, благодаря чему цветы, травы и птицы обретают природную пластику. В этих ярких и гармоничных узорах живёт особый уют и светлая энергия народного искусства.",
@@ -389,12 +481,13 @@
         {
           n: "«Морозный» набор из 3 шаров (10, 8, 7 см)",
           p: 5000,
-          img: "images/work-1.jpg",
+          imgs: ["images/work-1.jpg"],
           desc: "Деревянные расписные шары по мотивам русских северных домовых росписей. Очень нарядный, праздничный, на ёлке звучит акцентом. Розовые с фиолетовыми играют в дуэте, голубой морозный фон, живое письмо в одно касание."
         }
       ]
     },
     avtorskaya: {
+      label: "Авторская роспись",
       title: "Сказка на дереве: авторская роспись со своей историей",
       intro: [
         "За годы работы у меня сложился свой художественный язык, в котором оживают самые разные сюжеты природы, птицы, уютные пейзажи и сказочные герои.",
@@ -405,7 +498,7 @@
         {
           n: "Шкатулка-игольница «Первый снег»",
           p: 5000,
-          img: "images/work-5.jpg",
+          imgs: ["images/work-5.jpg"],
           desc: "Деревянная шкатулка-игольница «Первый снег» с авторской росписью. 15 см в высоту, 10 см в диаметре (внутренний диаметр 8 см, максимальная длина иглы до 10 см). Роспись акварелью, темперой, акрилатное покрытие. В наличии 3 похожие работы со свободной росписью."
         }
       ]
@@ -414,7 +507,7 @@
 
   const OWN_PHOTO = "img/27.jpg";
   const LINKS = { vk: "https://vk.com/id29052531", max: "", mail: "" };
-  const DIALOG = ""; // если хотите, чтобы «Обсудить заказ» сразу открывал чат, впишите сюда ссылку на диалог
+  const DIALOG = "";
 
   const $ = (id) => document.getElementById(id);
   const el = (t, c, x) => {
@@ -424,9 +517,11 @@
     return e;
   };
   const fmtPrice = (p) => (typeof p === "number" ? p.toLocaleString("ru-RU") + " ₽" : (p || ""));
+  const getImgs = (it) => (Array.isArray(it.imgs) && it.imgs.length ? it.imgs : (it.img ? [it.img] : []));
 
   let currentTab = "natyurmort";
 
+  // Рендер раздела "Мастерская" со встроенным листанием фото в карточках
   function shop(k) {
     currentTab = k;
     const d = SHOP[k];
@@ -441,34 +536,318 @@
     ob.onclick = face.onclick = () => $("own").showModal();
     own.append(face, ob);
 
-    const cards = d.items.map((it) => {
-      const b = el("button", "item");
-      const i = el("img");
-      i.src = it.img || "";
-      i.alt = "Эмилия Постовалова — " + it.n;
-      i.loading = "lazy";
-      b.append(i, el("span", "name", it.n));
-      const pr = fmtPrice(it.p);
-      if (pr && pr !== "Уточняйте") b.append(el("span", "price", pr));
+    const cards = d.items.map((it, idx) => {
+      const imgs = getImgs(it);
+      let cur = 0;
+      let justSwiped = false;
 
-      b.onclick = () => {
-        $("i-img").src = it.img || "";
-        $("i-img").alt = "Эмилия Постовалова — " + it.n;
-        $("i-img").hidden = !it.img;
-        $("i-name").textContent = it.n;
-        $("i-price").textContent = pr && pr !== "Уточняйте" ? pr : "";
-        $("i-price").hidden = !pr || pr === "Уточняйте";
-        $("i-desc").textContent = it.desc || "";
-        $("i-desc").hidden = !it.desc;
-        $("item").showModal();
+      const card = el("article", "item");
+      card.tabIndex = 0;
+      card.setAttribute("role", "link");
+
+      const media = el("div", "item-media");
+      const imgEl = el("img");
+      imgEl.src = imgs[0] || "";
+      imgEl.alt = "Эмилия Постовалова — " + it.n;
+      imgEl.loading = "lazy";
+      media.append(imgEl);
+
+      if (imgs.length > 1) {
+        const prev = el("button", "c-arr c-prev", "‹");
+        prev.type = "button";
+        prev.setAttribute("aria-label", "Предыдущее фото");
+
+        const next = el("button", "c-arr c-next", "›");
+        next.type = "button";
+        next.setAttribute("aria-label", "Следующее фото");
+
+        const count = el("span", "c-count", `1 / ${imgs.length}`);
+        const dots = el("div", "c-dots");
+        const dotEls = imgs.map((_, i) => {
+          const dt = el("span", "c-dot" + (i === 0 ? " on" : ""));
+          dots.append(dt);
+          return dt;
+        });
+
+        const showIdx = (nextIdx) => {
+          cur = (nextIdx + imgs.length) % imgs.length;
+          imgEl.src = imgs[cur];
+          count.textContent = `${cur + 1} / ${imgs.length}`;
+          dotEls.forEach((dt, i) => dt.classList.toggle("on", i === cur));
+        };
+
+        prev.onclick = (e) => { e.stopPropagation(); showIdx(cur - 1); };
+        next.onclick = (e) => { e.stopPropagation(); showIdx(cur + 1); };
+
+        // Свайп пальцем прямо на карточке
+        let sx = 0, sy = 0;
+        media.addEventListener("touchstart", (e) => {
+          if (e.touches.length === 1) {
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        media.addEventListener("touchend", (e) => {
+          const t = e.changedTouches[0];
+          const dx = t.clientX - sx;
+          const dy = t.clientY - sy;
+          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+            justSwiped = true;
+            showIdx(dx < 0 ? cur + 1 : cur - 1);
+            setTimeout(() => { justSwiped = false; }, 250);
+          }
+        }, { passive: true });
+
+        media.append(prev, next, dots, count);
+      }
+
+      card.append(media, el("span", "name", it.n));
+      const pr = fmtPrice(it.p);
+      if (pr && pr !== "Уточняйте") card.append(el("span", "price", pr));
+
+      const openPage = () => {
+        if (justSwiped) return;
+        location.hash = `#tovar-${k}-${idx}`;
       };
-      return b;
+      card.onclick = openPage;
+      card.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPage();
+        }
+      };
+
+      return card;
     });
 
     $("m-shop").replaceChildren(own, ...cards);
   }
 
-  // Привязка ссылок контактов (пустые скрываются автоматически)
+  // Отдельная страница-карточка товара
+  let pImgs = [];
+  let pIdx = 0;
+  let pCat = "natyurmort";
+
+  function renderProductPhoto(idx) {
+    if (!pImgs.length) {
+      $("p-main-img").hidden = true;
+      return;
+    }
+    pIdx = (idx + pImgs.length) % pImgs.length;
+    $("p-main-img").hidden = false;
+    $("p-main-img").src = pImgs[pIdx];
+    $("p-thumbs").querySelectorAll(".p-thumb").forEach((t, i) => {
+      t.classList.toggle("on", i === pIdx);
+    });
+  }
+
+  function showProduct(catKey, idx) {
+    const cat = SHOP[catKey];
+    const it = cat && cat.items[idx];
+    if (!it) return false;
+
+    pCat = catKey;
+    pImgs = getImgs(it);
+    pIdx = 0;
+
+    $("p-back").textContent = `← Назад в раздел «${cat.label}»`;
+    $("p-back").onclick = () => { location.hash = "#" + catKey; };
+    $("p-cat").textContent = cat.label;
+    $("p-name").textContent = it.n;
+    $("p-main-img").alt = "Эмилия Постовалова — " + it.n;
+
+    const pr = fmtPrice(it.p);
+    $("p-price").textContent = pr && pr !== "Уточняйте" ? pr : "";
+    $("p-price").hidden = !pr || pr === "Уточняйте";
+
+    $("p-desc").textContent = it.desc || "";
+    $("p-desc").hidden = !it.desc;
+
+    const multi = pImgs.length > 1;
+    $("p-prev").hidden = !multi;
+    $("p-next").hidden = !multi;
+    $("p-thumbs").hidden = !multi;
+
+    $("p-thumbs").replaceChildren(...pImgs.map((src, i) => {
+      const tb = el("button", "p-thumb" + (i === 0 ? " on" : ""));
+      tb.type = "button";
+      tb.setAttribute("aria-label", `Фото ${i + 1}`);
+      const ti = el("img");
+      ti.src = src;
+      ti.alt = "";
+      tb.append(ti);
+      tb.onclick = () => renderProductPhoto(i);
+      return tb;
+    }));
+
+    renderProductPhoto(0);
+    return true;
+  }
+
+  $("p-prev").onclick = (e) => { e.stopPropagation(); renderProductPhoto(pIdx - 1); };
+  $("p-next").onclick = (e) => { e.stopPropagation(); renderProductPhoto(pIdx + 1); };
+
+  // Свайп на странице товара
+  let psx = 0, psy = 0, pJustSwiped = false;
+  $("p-stage").addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) {
+      psx = e.touches[0].clientX;
+      psy = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  $("p-stage").addEventListener("touchend", (e) => {
+    if (pImgs.length <= 1) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - psx;
+    const dy = t.clientY - psy;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+      pJustSwiped = true;
+      renderProductPhoto(dx < 0 ? pIdx + 1 : pIdx - 1);
+      setTimeout(() => { pJustSwiped = false; }, 250);
+    }
+  }, { passive: true });
+
+  $("p-stage").onclick = () => {
+    if (!pJustSwiped && pImgs.length) openZoom(pImgs, pIdx, $("p-name").textContent);
+  };
+
+  // Полноэкранный зум-просмотр (пальцы + мышь + кнопки)
+  let zImgs = [], zIdx = 0, zScale = 1, zTx = 0, zTy = 0;
+  let zDragging = false, zMoved = false, zStartX = 0, zStartY = 0;
+  let zPinchDist = 0, zPinchScale = 1, zLastTap = 0;
+
+  function applyZoom() {
+    const img = $("z-img");
+    const stage = $("z-stage");
+    const maxPanX = Math.max(0, (img.offsetWidth * zScale - stage.clientWidth) / 2 + 80);
+    const maxPanY = Math.max(0, (img.offsetHeight * zScale - stage.clientHeight) / 2 + 80);
+    if (zScale <= 1) {
+      zTx = 0;
+      zTy = 0;
+    } else {
+      zTx = Math.max(-maxPanX, Math.min(maxPanX, zTx));
+      zTy = Math.max(-maxPanY, Math.min(maxPanY, zTy));
+    }
+    img.style.transform = `translate(${zTx}px, ${zTy}px) scale(${zScale})`;
+    $("z-level").textContent = Math.round(zScale * 100) + "%";
+    stage.classList.toggle("zoomed", zScale > 1);
+  }
+
+  function setZoom(nextScale) {
+    zScale = Math.max(1, Math.min(4, nextScale));
+    applyZoom();
+  }
+
+  function showZoomPhoto(idx) {
+    zIdx = (idx + zImgs.length) % zImgs.length;
+    $("z-img").src = zImgs[zIdx];
+    zScale = 1;
+    zTx = 0;
+    zTy = 0;
+    applyZoom();
+  }
+
+  function openZoom(imgs, idx, title) {
+    zImgs = imgs;
+    $("z-img").alt = title || "";
+    const multi = imgs.length > 1;
+    $("z-prev").hidden = !multi;
+    $("z-next").hidden = !multi;
+    $("zoom-modal").hidden = false;
+    showZoomPhoto(idx);
+  }
+
+  function closeZoom() {
+    $("zoom-modal").hidden = true;
+    zScale = 1;
+    zTx = 0;
+    zTy = 0;
+  }
+
+  $("z-in").onclick = () => setZoom(zScale + 0.6);
+  $("z-out").onclick = () => setZoom(zScale - 0.6);
+  $("z-reset").onclick = () => setZoom(1);
+  $("z-close").onclick = closeZoom;
+  $("z-prev").onclick = (e) => { e.stopPropagation(); showZoomPhoto(zIdx - 1); };
+  $("z-next").onclick = (e) => { e.stopPropagation(); showZoomPhoto(zIdx + 1); };
+
+  // Колёсико мыши
+  $("z-stage").addEventListener("wheel", (e) => {
+    e.preventDefault();
+    setZoom(zScale + (e.deltaY < 0 ? 0.35 : -0.35));
+  }, { passive: false });
+
+  // Перетаскивание мышью + клик по фону/картинке
+  $("z-stage").addEventListener("mousedown", (e) => {
+    if (e.target.closest(".zoom-nav")) return;
+    zDragging = true;
+    zMoved = false;
+    zStartX = e.clientX - zTx;
+    zStartY = e.clientY - zTy;
+    if (zScale > 1) $("z-stage").classList.add("dragging");
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!zDragging || $("zoom-modal").hidden) return;
+    const nx = e.clientX - zStartX;
+    const ny = e.clientY - zStartY;
+    if (Math.abs(nx - zTx) > 4 || Math.abs(ny - zTy) > 4) zMoved = true;
+    if (zScale > 1) {
+      zTx = nx;
+      zTy = ny;
+      applyZoom();
+    }
+  });
+
+  window.addEventListener("mouseup", (e) => {
+    if (!zDragging) return;
+    zDragging = false;
+    $("z-stage").classList.remove("dragging");
+    if (!zMoved && !e.target.closest(".zoom-nav")) {
+      if (e.target === $("z-img")) setZoom(zScale > 1.2 ? 1 : 2.2);
+      else if (e.target === $("z-stage") && zScale <= 1) closeZoom();
+    }
+  });
+
+  // Сенсор: pinch двумя пальцами + перемещение + двойной тап
+  const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+
+  $("z-stage").addEventListener("touchstart", (e) => {
+    if (e.target.closest(".zoom-nav")) return;
+    if (e.touches.length === 2) {
+      zPinchDist = touchDist(e.touches);
+      zPinchScale = zScale;
+    } else if (e.touches.length === 1) {
+      const now = Date.now();
+      if (now - zLastTap < 280 && e.target === $("z-img")) {
+        setZoom(zScale > 1.2 ? 1 : 2.3);
+        zLastTap = 0;
+        return;
+      }
+      zLastTap = now;
+      zStartX = e.touches[0].clientX - zTx;
+      zStartY = e.touches[0].clientY - zTy;
+    }
+  }, { passive: true });
+
+  $("z-stage").addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && zPinchDist > 0) {
+      e.preventDefault();
+      setZoom(zPinchScale * (touchDist(e.touches) / zPinchDist));
+    } else if (e.touches.length === 1 && zScale > 1) {
+      e.preventDefault();
+      zTx = e.touches[0].clientX - zStartX;
+      zTy = e.touches[0].clientY - zStartY;
+      applyZoom();
+    }
+  }, { passive: false });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("zoom-modal").hidden) closeZoom();
+  });
+
+  // Привязка ссылок контактов
   document.querySelectorAll("[data-link]").forEach((a) => {
     const k = a.dataset.link;
     const u = LINKS[k];
@@ -516,10 +895,21 @@
   };
 
   function route() {
+    closeZoom();
     const h = location.hash.slice(1);
+    const m = h.match(/^tovar-([a-z]+)-(\d+)$/);
+
+    if (m && showProduct(m[1], Number(m[2]))) {
+      document.querySelectorAll("main").forEach((elM) => {
+        elM.hidden = elM.id !== "product-page";
+      });
+      scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
     const p = pages[h] || "home";
-    document.querySelectorAll("main").forEach((m) => {
-      m.hidden = m.id !== p;
+    document.querySelectorAll("main").forEach((elM) => {
+      elM.hidden = elM.id !== p;
     });
     const tab = h === "masterskaya" ? "natyurmort" : h;
     if (SHOP[tab]) shop(tab);
@@ -534,8 +924,9 @@
 
   function mark() {
     const h = location.hash.slice(1) || "glavnaya";
+    const activeNav = (pages[h] === "masterskaya-page" || h.startsWith("tovar-")) ? "masterskaya" : h;
     document.querySelectorAll("nav a").forEach((a) => {
-      a.hash === "#" + (pages[h] === "masterskaya-page" ? "masterskaya" : h)
+      a.hash === "#" + activeNav
         ? a.setAttribute("aria-current", "page")
         : a.removeAttribute("aria-current");
     });
@@ -561,7 +952,7 @@
       : fail();
   };
 
-  // Автоподгрузка новых работ из группы ВК (products.json) в нужную категорию
+  // Автоподгрузка новых работ из группы ВК (products.json)
   function normTitle(s) {
     return String(s || "").toLowerCase().replace(/[^a-zа-яё0-9]+/gi, "");
   }
@@ -599,14 +990,15 @@
         SHOP[catKey].items.push({
           n: item.title,
           p: typeof item.price_num === "number" ? item.price_num : (item.price_text || ""),
-          img: (item.photos && item.photos[0]) ? item.photos[0] : "",
+          imgs: Array.isArray(item.photos) ? item.photos : [],
           desc: item.description || ""
         });
         added = true;
       });
 
-      if (added && SHOP[currentTab] && !$("masterskaya-page").hidden) {
-        shop(currentTab);
+      if (added) {
+        if (location.hash.startsWith("#tovar-")) route();
+        else if (SHOP[currentTab] && !$("masterskaya-page").hidden) shop(currentTab);
       }
     } catch (e) {}
   }
