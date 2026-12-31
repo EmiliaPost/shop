@@ -181,7 +181,7 @@
     .price{font-weight:600;margin:0}
     .own .btn{text-align:center;padding-inline:8px}
 
-    /* Ленточная карусель фото (без стрелок в ярмарке) */
+    /* Ленточная карусель фото */
     .c-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;user-select:none}
     .c-track::-webkit-scrollbar{display:none}
     .c-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block;scroll-snap-align:start;scroll-snap-stop:always;-webkit-user-drag:none}
@@ -248,6 +248,7 @@
     .contacts{max-width:520px;margin:28px auto 0;text-align:center}
     .phone{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 16px;background:var(--panel);border:1px solid var(--line);border-radius:30px}
     .phone .tel{font-size:clamp(30px,7vw,40px);font-weight:600;white-space:nowrap}
+    .phone-note{font-size:16px;color:var(--soft)}
     .contacts ul{list-style:none;padding:0;margin:18px 0 0}
     .contacts li{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
   </style>
@@ -366,7 +367,7 @@
       <p>Мой путь в искусство начался в большой творческой семье, где всегда звучала музыка, а кисти и краски появились в моих руках с самого детства. Профессиональный фундамент я получила в Екатеринбургском художественном училище имени И.&nbsp;Д.&nbsp;Шадра по специальности «Живопись». Мне посчастливилось учиться на живописно-педагогическом отделении в мастерской народного художника России Игоря Ивановича Симонова. Особой школой мастерства для меня стала работа в екатеринбургской иконописной мастерской в старшие годы учёбы, именно там сформировалось моё трепетное, вдумчивое отношение к цвету, свету, работе с деревом и глубине художественной традиции.</p>
       <p>Многолетняя педагогическая практика в художественной школе не даёт застыть на месте, она помогает сохранять свежесть взгляда, живой интерес к миру и ту самую искреннюю интонацию сказки, которую зрители так часто отмечают в моих работах.</p>
       <p>За годы творчества я прошла большой путь в станковой живописи: работала маслом, пастелью, акварелью, где особенно важно поймать прозрачность тона и состояние природы. Со временем этот опыт перерос в мой собственный, узнаваемый почерк в росписи по дереву. В нём соединились два главных направления: исследовательское погружение в эстетику уральских домовых и маховых росписей и авторская многослойная живопись темперой. Деревянные формы для многих изделий я проектирую по собственным эскизам, чтобы силуэт предмета и живопись составляли единое художественное целое.</p>
-      <p>Я состою во Всероссийском обществе акварелистов и Международном союзе педагогов-художников, являюсь участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными реликвиями и подарками с глубоким личным смыслом.</p>
+      <p>Я состою во Всероссийском обществе акварелистов и Международном созе педагогов-художников, являюсь участником всероссийских выставок. Но главным подтверждением ценности своего труда я считаю то, что мои картины и расписные изделия живут в частных коллекциях по всей России и за рубежом, становясь для своих владельцев фамильными реликвиями и подарками с глубоким личным смыслом.</p>
       <p>Буду рада видеть вас в своей мастерской и создать работу, которая станет частью вашей истории.</p>
       <img class="autograph" src="img/07.png" alt="Эмилия Постовалова" />
       <p><a class="btn fill" href="#masterskaya">Заказать работу</a></p>
@@ -380,11 +381,12 @@
         <div class="phone">
           <span>Телефон</span>
           <a class="tel" href="tel:+79088896334">+7 908 889-63-34</a>
+          <span class="phone-note">Звонки, СМС и мессенджер MAX (сообщения и звонки)</span>
           <button class="btn" id="copy">Скопировать номер</button>
         </div>
         <ul>
           <li>ВКонтакте: <a data-link="vk" data-text></a></li>
-          <li>Max: <a data-link="max" data-text></a></li>
+          <li>MAX (сообщения и звонки): <a data-link="max" data-text data-fallback="по номеру +7 908 889-63-34"></a></li>
           <li>Почта: <a data-link="mail" data-text></a></li>
         </ul>
       </div>
@@ -394,7 +396,7 @@
   <footer>
     <div class="soc">
       <a data-link="vk" aria-label="ВКонтакте">ВК</a>
-      <a data-link="max" aria-label="Max">MAX</a>
+      <a data-link="max" aria-label="MAX">MAX</a>
     </div>
     <span>Мастерская Эмилии Постоваловой · отправка по всему миру</span>
     <a class="btn" href="#masterskaya">Заказать работу</a>
@@ -426,7 +428,7 @@
   <ul>
     <li>Телефон: <a class="tel" href="tel:+79088896334">+7 908 889-63-34</a></li>
     <li>ВКонтакте: <a data-link="vk" data-text></a></li>
-    <li>Max: <a data-link="max" data-text></a></li>
+    <li>MAX (сообщения и звонки): <a data-link="max" data-text data-fallback="по номеру +7 908 889-63-34"></a></li>
     <li>Почта: <a data-link="mail" data-text></a></li>
   </ul>
 </dialog>
@@ -508,6 +510,7 @@
   };
 
   const OWN_PHOTO = "img/27.jpg";
+  // Когда получите ссылку из профиля MAX у мамы (вида "https://max.ru/u/..."), просто впишите её в max:
   const LINKS = { vk: "https://vk.com/id29052531", max: "", mail: "" };
   const DIALOG = "";
 
@@ -521,8 +524,8 @@
   const fmtPrice = (p) => (typeof p === "number" ? p.toLocaleString("ru-RU") + " ₽" : (p || ""));
   const getImgs = (it) => (Array.isArray(it.imgs) && it.imgs.length ? it.imgs : (it.img ? [it.img] : []));
 
-  // Позволяет листать ленту как пальцем (свайп), так и мышкой на ПК, не мешая обычному клику
-  function enableRibbonDrag(track, getCount, onDragFlag) {
+  // Прокрутка ленты мышкой на ПК (не мешает обычному клику и свайпам)
+  function enableRibbonDrag(track, getCount, onDragFlag, onDragState) {
     let down = false, startX = 0, startScroll = 0, moved = false;
 
     track.addEventListener("mousedown", (e) => {
@@ -531,6 +534,7 @@
       moved = false;
       startX = e.clientX;
       startScroll = track.scrollLeft;
+      if (onDragState) onDragState(true);
       track.style.scrollSnapType = "none";
       track.style.scrollBehavior = "auto";
     });
@@ -545,13 +549,14 @@
     window.addEventListener("mouseup", () => {
       if (!down) return;
       down = false;
+      if (onDragState) onDragState(false);
       track.style.scrollSnapType = "x mandatory";
       track.style.scrollBehavior = "smooth";
       if (moved) {
         onDragFlag(true);
         const w = track.clientWidth;
         if (w) {
-          const target = Math.round(track.scrollLeft / w);
+          const target = Math.max(0, Math.min(getCount() - 1, Math.round(track.scrollLeft / w)));
           track.scrollTo({ left: target * w, behavior: "smooth" });
         }
         setTimeout(() => onDragFlag(false), 200);
@@ -561,7 +566,7 @@
 
   let currentTab = "natyurmort";
 
-  // Рендер раздела "Мастерская" с ленточной прокруткой без стрелок
+  // Рендер раздела "Мастерская" с цикличной лентой без стрелок
   function shop(k) {
     currentTab = k;
     const d = SHOP[k];
@@ -578,8 +583,13 @@
 
     const cards = d.items.map((it, idx) => {
       const imgs = getImgs(it);
+      const multi = imgs.length > 1;
       let cur = 0;
       let suppressClick = false;
+      let isTouching = false;
+      let isDragging = false;
+      let initialized = !multi;
+      let lastWidth = 0;
 
       const card = el("article", "item");
       card.tabIndex = 0;
@@ -588,17 +598,19 @@
       const media = el("div", "item-media");
       const track = el("div", "c-track");
 
-      imgs.forEach((src, i) => {
+      // Для цикличности при >1 фото ставим клоны: [последнее, 1..N, первое]
+      const slides = multi ? [imgs[imgs.length - 1], ...imgs, imgs[0]] : imgs;
+      slides.forEach((src, i) => {
         const imgEl = el("img");
         imgEl.src = src;
         imgEl.alt = "Эмилия Постовалова — " + it.n;
-        if (i > 0) imgEl.loading = "lazy";
+        if (multi ? (i !== 1 && i !== 0) : i > 0) imgEl.loading = "lazy";
         track.append(imgEl);
       });
 
       media.append(track);
 
-      if (imgs.length > 1) {
+      if (multi) {
         const count = el("span", "c-count", `1 / ${imgs.length}`);
         const dots = el("div", "c-dots");
         const dotEls = imgs.map((_, i) => {
@@ -607,31 +619,94 @@
           return dt;
         });
 
-        track.addEventListener("scroll", () => {
+        const jumpSilent = (slideIndex) => {
           const w = track.clientWidth;
           if (!w) return;
-          const next = Math.max(0, Math.min(imgs.length - 1, Math.round(track.scrollLeft / w)));
-          if (next !== cur) {
-            cur = next;
+          track.style.scrollSnapType = "none";
+          track.style.scrollBehavior = "auto";
+          track.scrollLeft = slideIndex * w;
+          void track.offsetWidth;
+          track.style.scrollSnapType = "x mandatory";
+          track.style.scrollBehavior = "smooth";
+        };
+
+        const initLoop = () => {
+          const w = track.clientWidth;
+          if (!w) return;
+          if (!initialized) {
+            lastWidth = w;
+            jumpSilent(1);
+            initialized = true;
+          } else if (w !== lastWidth) {
+            lastWidth = w;
+            jumpSilent(cur + 1);
+          }
+        };
+
+        requestAnimationFrame(initLoop);
+        if (window.ResizeObserver) {
+          new ResizeObserver(initLoop).observe(track);
+        }
+
+        let settleTimer = null;
+        const scheduleLoopCheck = () => {
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            if (!initialized || isTouching || isDragging) return;
+            const w = track.clientWidth;
+            if (!w) return;
+            const raw = Math.round(track.scrollLeft / w);
+            if (raw <= 0) jumpSilent(imgs.length);
+            else if (raw >= imgs.length + 1) jumpSilent(1);
+          }, 110);
+        };
+
+        track.addEventListener("scroll", () => {
+          if (!initialized) return;
+          const w = track.clientWidth;
+          if (!w) return;
+          const raw = Math.round(track.scrollLeft / w);
+          const real = (raw - 1 + imgs.length) % imgs.length;
+          if (real !== cur) {
+            cur = real;
             count.textContent = `${cur + 1} / ${imgs.length}`;
             dotEls.forEach((dt, i) => dt.classList.toggle("on", i === cur));
           }
+          scheduleLoopCheck();
         }, { passive: true });
 
-        // Защита от случайного открытия после свайпа на телефоне
         let sx = 0;
         track.addEventListener("touchstart", (e) => {
+          isTouching = true;
+          clearTimeout(settleTimer);
           if (e.touches.length === 1) sx = e.touches[0].clientX;
         }, { passive: true });
-        track.addEventListener("touchend", (e) => {
-          const dx = Math.abs(e.changedTouches[0].clientX - sx);
-          if (dx > 12) {
-            suppressClick = true;
-            setTimeout(() => { suppressClick = false; }, 250);
-          }
-        }, { passive: true });
 
-        enableRibbonDrag(track, () => imgs.length, (v) => { suppressClick = v; });
+        const endTouch = (e) => {
+          isTouching = false;
+          if (e.changedTouches && e.changedTouches[0]) {
+            const dx = Math.abs(e.changedTouches[0].clientX - sx);
+            if (dx > 12) {
+              suppressClick = true;
+              setTimeout(() => { suppressClick = false; }, 250);
+            }
+          }
+          scheduleLoopCheck();
+        };
+
+        track.addEventListener("touchend", endTouch, { passive: true });
+        track.addEventListener("touchcancel", endTouch, { passive: true });
+
+        enableRibbonDrag(
+          track,
+          () => slides.length,
+          (v) => { suppressClick = v; },
+          (dragging) => {
+            isDragging = dragging;
+            if (!dragging) scheduleLoopCheck();
+          }
+        );
+
         media.append(dots, count);
       }
 
@@ -887,7 +962,7 @@
     if (e.key === "Escape" && !$("zoom-modal").hidden) closeZoom();
   });
 
-  // Привязка ссылок контактов
+  // Привязка ссылок контактов и запасного текста для MAX
   document.querySelectorAll("[data-link]").forEach((a) => {
     const k = a.dataset.link;
     const u = LINKS[k];
@@ -898,6 +973,8 @@
         a.rel = "noopener";
       }
       if ("text" in a.dataset) a.textContent = u;
+    } else if (a.dataset.fallback) {
+      a.replaceWith(document.createTextNode(a.dataset.fallback));
     } else {
       const li = a.closest("li");
       if (li) li.hidden = true;
