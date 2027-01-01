@@ -6,7 +6,7 @@ import urllib.request
 
 # ========= НАСТРОЙКИ =========
 VK_GROUPS = [
-    "https://vk.ru/skazki_kraski",
+    "https://vk.ru/club100371397",
     "https://vk.ru/club244605050",
 ]
 # Пост попадёт на сайт, если в нём есть любой хештег, начинающийся с этих слов (регистр не важен)
