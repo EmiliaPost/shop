@@ -6,11 +6,15 @@ import urllib.request
 
 # ========= НАСТРОЙКИ =========
 VK_GROUPS = [
-    "https://vk.ru/club100371397",
     "https://vk.ru/club244605050",
+    "https://vk.ru/club100371397",
 ]
-# Пост попадёт на сайт, если в нём есть любой хештег, начинающийся с этих слов (регистр не важен)
-TRIGGER_PREFIXES = ("товар", "уральск", "махов", "авторск", "натюрморт")
+# Скрипт заберёт пост ТОЛЬКО если в нём есть один из этих точных хештегов (регистр букв не важен)
+ALLOWED_HASHTAGS = {
+    "#уральскаяроспись",
+    "#натюрмортнаяживопись",
+    "#авторскаяроспись",
+}
 MAX_POSTS_PER_GROUP = 200
 # =============================
 
@@ -96,22 +100,15 @@ def extract_photos(post):
     return urls
 
 
-def is_product_tag(tag):
-    norm = re.sub(r"[^a-zа-яё0-9]+", "", tag.lower())
-    return any(norm.startswith(prefix) for prefix in TRIGGER_PREFIXES)
-
-
 def parse_post(post):
     text = post.get("text", "")
-    hashtags = re.findall(r"#[\wа-яА-ЯёЁ0-9_]+", text)
-    if not any(is_product_tag(h) for h in hashtags):
+    # Ищем только настоящие хештеги с символом #
+    hashtags = re.findall(r"(?<![A-Za-zА-Яа-яЁё0-9_/])#[A-Za-zА-Яа-яЁё0-9_]+", text)
+    matched = [h for h in hashtags if h.lower() in ALLOWED_HASHTAGS]
+    if not matched:
         return None
 
-    categories = [
-        h.lstrip("#").capitalize()
-        for h in hashtags
-        if re.sub(r"[^a-zа-яё0-9]+", "", h.lower()) != "товар"
-    ]
+    categories = [matched[0].lstrip("#").capitalize()]
 
     market_att = next((a["market"] for a in post.get("attachments", []) if a.get("type") == "market"), None)
     lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
@@ -122,7 +119,7 @@ def parse_post(post):
     desc_lines = []
 
     for ln in lines:
-        clean_ln = re.sub(r"#[\wа-яА-ЯёЁ0-9_]+", "", ln).strip()
+        clean_ln = re.sub(r"(?<![A-Za-zА-Яа-яЁё0-9_/])#[A-Za-zА-Яа-яЁё0-9_]+", "", ln).strip()
         if not clean_ln:
             continue
         if not title and not is_price_line(clean_ln):
