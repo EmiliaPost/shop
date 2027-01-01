@@ -6,10 +6,11 @@ import urllib.request
 
 # ========= НАСТРОЙКИ =========
 VK_GROUPS = [
-    "https://vk.ru/club244605050",
     "https://vk.ru/skazki_kraski",
+    "https://vk.ru/club244605050",
 ]
-HASHTAG = "#товар"
+# Пост попадёт на сайт, если в нём есть любой хештег, начинающийся с этих слов (регистр не важен)
+TRIGGER_PREFIXES = ("товар", "уральск", "махов", "авторск", "натюрморт")
 MAX_POSTS_PER_GROUP = 200
 # =============================
 
@@ -95,16 +96,21 @@ def extract_photos(post):
     return urls
 
 
-def parse_post(post, target_hashtag):
+def is_product_tag(tag):
+    norm = re.sub(r"[^a-zа-яё0-9]+", "", tag.lower())
+    return any(norm.startswith(prefix) for prefix in TRIGGER_PREFIXES)
+
+
+def parse_post(post):
     text = post.get("text", "")
     hashtags = re.findall(r"#[\wа-яА-ЯёЁ0-9_]+", text)
-    if target_hashtag.lower() not in [h.lower() for h in hashtags]:
+    if not any(is_product_tag(h) for h in hashtags):
         return None
 
     categories = [
         h.lstrip("#").capitalize()
         for h in hashtags
-        if h.lower() != target_hashtag.lower()
+        if re.sub(r"[^a-zа-яё0-9]+", "", h.lower()) != "товар"
     ]
 
     market_att = next((a["market"] for a in post.get("attachments", []) if a.get("type") == "market"), None)
@@ -163,7 +169,7 @@ def main():
             posts = fetch_group_posts(token, group_str)
             total_posts += len(posts)
             for post in posts:
-                item = parse_post(post, HASHTAG)
+                item = parse_post(post)
                 if item and item["id"] not in seen_ids:
                     seen_ids.add(item["id"])
                     products.append(item)
@@ -171,7 +177,6 @@ def main():
         except Exception as e:
             print(f"Ошибка при чтении {group_str}: {e}")
 
-    # Сортируем от самых свежих к более старым
     products.sort(key=lambda x: x.get("date", 0), reverse=True)
 
     with open("products.json", "w", encoding="utf-8") as f:
